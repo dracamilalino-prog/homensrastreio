@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rastreio Masculino</title>
+  <!-- Paleta: tons neutros + lilás suave como acento -->
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', 'Roboto', Arial, sans-serif;
+      background: #f7f6fb;
+      color: #22223b;
+    }
+    .container {
+      max-width: 700px;
+      margin: 24px auto 32px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 24px #411c5280;
+      padding: 28px 18px 26px 18px;
+      box-sizing: border-box;
+    }
+    h1 {
+      text-align: center;
+      color: #6d56a6;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .subtitle {
+      text-align: center;
+      color: #54516a;
+      margin-bottom: 24px;
+      font-size: 1.1em;
+    }
+    label {
+      font-weight: 500;
+      color: #41407a;
+    }
+    input[type="text"], input[type="email"], input[type="date"] {
+      width: 100%;
+      padding: 8px;
+      border: 1.5px solid #cfcfe6;
+      border-radius: 5px;
+      margin-bottom: 18px;
+      font-size: 1em;
+      background: #faf8ff;
+      transition: border 0.2s;
+    }
+    input[type="text"]:focus, input[type="email"]:focus, input[type="date"]:focus {
+      border: 1.5px solid #a999d9;
+      outline: none;
+    }
+    .form-group {
+      margin-bottom: 14px;
+    }
+    .optional-hint {
+      font-size: 0.92em;
+      color: #8775bc;
+      margin-left: 2px;
+    }
+    .dominio-group {
+      background: #f3f0fa;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      padding: 17px 16px 12px 16px;
+      box-shadow: 0 1px 4px #cabde7a0;
+    }
+    .dominio-title {
+      color: #6d56a6;
+      font-size: 1.07em;
+      font-weight: 600;
+      margin-bottom: 10px;
+      letter-spacing: 0.01em;
+    }
+    .pergunta {
+      margin-bottom: 16px;
+      margin-top: 3px;
+    }
+    .likert-row {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      overflow-x: auto;
+    }
+    .likert-row label {
+      font-weight: normal;
+      color: #443464;
+      font-size: 0.97em;
+      margin-right: 8px;
+      cursor: pointer;
+      background: #f7f6fb;
+      padding: 2px 8px 2px 6px;
+      border-radius: 5px;
+      border: 1.2px solid transparent;
+      transition: background 0.18s, border 0.18s;
+    }
+    .likert-row input[type="radio"]:checked + label {
+      background: #ded6ef;
+      border: 1.2px solid #9875cf;
+      color: #452b71;
+      font-weight: 500;
+    }
+    .likert-row input[type="radio"] {
+      display: none;
+    }
+    .item-sensivel {
+      color: #c74a5d;
+      font-weight: 500;
+    }
+    .comment-box {
+      min-height: 68px;
+      resize: vertical;
+      width: 100%;
+      padding: 7px 9px;
+      border: 1.5px solid #cfcfe6;
+      border-radius: 6px;
+      font-size: 1em;
+      background: #faf8ff;
+      margin-bottom: 25px;
+    }
+    .saved-draft-alert {
+      background: #ded6ef;
+      border-left: 5px solid #9472cd;
+      padding: 12px 11px;
+      margin-bottom: 20px;
+      border-radius: 7px;
+      color: #492a6a;
+      font-size: 1em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .reset-draft-btn {
+      background: transparent;
+      color: #6d56a6;
+      border: 1px solid #9472cd;
+      padding: 4px 18px;
+      border-radius: 6px;
+      margin-left: 20px;
+      cursor: pointer;
+      font-size: 0.97em;
+      transition: background 0.15s, color 0.15s;
+    }
+    .reset-draft-btn:hover {
+      background: #ecdffe;
+      color: #452b71;
+      border: 1px solid #452b71;
+    }
+    .submit-btn {
+      background: #6d56a6;
+      color: #fff;
+      border: none;
+      font-size: 1.13em;
+      font-weight: 600;
+      border-radius: 7px;
+      padding: 11px 28px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.18s;
+      width: 100%;
+      letter-spacing: 0.01em;
+      margin-bottom: 8px;
+    }
+    .submit-btn:active {
+      background: #9472cd;
+    }
+    .readonly-result {
+      margin-top: 36px;
+      background: #f3f0fa;
+      border-radius: 11px;
+      padding: 28px 20px 20px 20px;
+      color: #412952;
+      font-size: 1.09em;
+      letter-spacing: 0.01em;
+      box-shadow: 0 2px 12px #cabde755;
+      margin-bottom: 32px;
+    }
+    .error-msg, .success-msg {
+      background: #ffd5dd;
+      border-left: 5px solid #ff1569;
+      color: #6f222e;
+      padding: 12px 10px;
+      border-radius: 7px;
+      margin-bottom: 20px;
+      font-size: 1em;
+    }
+    .success-msg {
+      background: #bae2bb;
+      border-left-color: #1fa158;
+      color: #186531;
+    }
+    @media (max-width: 650px) {
+      .container {
+        padding: 12px 3vw 14px 3vw;
+      }
+      .readonly-result {
+        padding: 17px 6px 18px 6px;
+      }
+      .saved-draft-alert {
+        font-size: 0.98em;
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .reset-draft-btn {
+        margin: 7px 0 0 0;
+        width: 100%;
+      }
+    }
+    /* Placeholder logo */
+    .placeholder-logo {
+      width: 52px;
+      height: 52px;
+      background: radial-gradient(circle at 35% 30%, #af94d9 62%, #f7f6fb 110%);
+      border-radius: 50%;
+      display: block;
+      margin: 0 auto 10px auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="mainContainer">
+    <div class="placeholder-logo" title="Logo Dra. Camila Lino"></div>
+    <h1>Rastreio Masculino</h1>
+    <div class="subtitle">Responda as perguntas abaixo de acordo com seu cotidiano. Não existe resposta certa ou errada: marque o que reflete melhor sua experiência. Seu preenchimento é sigiloso.</div>
+    
+    <div id="savedDraftAlert" class="saved-draft-alert" style="display:none;">
+      Recuperamos suas respostas de uma sessão anterior.
+      <button type="button" class="reset-draft-btn" onclick="resetDraft()">Começar do zero</button>
+    </div>
+    
+    <form id="rastreioForm" autocomplete="off">
+      <div class="form-group">
+        <label for="nomePaciente">Nome completo</label>
+        <input type="text" id="nomePaciente" name="nomePaciente" maxlength="70" autocomplete="name" required>
+      </div>
+      <div class="form-group">
+        <label for="dataNascimento">Data de nascimento</label>
+        <input type="date" id="dataNascimento" name="dataNascimento" required>
+      </div>
+      <div class="form-group">
+        <label for="dataAplicacao">Data de hoje</label>
+        <input type="date" id="dataAplicacao" name="dataAplicacao" required>
+      </div>
+      <div class="form-group">
+        <label for="emailPaciente">Seu e-mail <span class="optional-hint">(opcional – recebe uma cópia das respostas)</span></label>
+        <input type="email" id="emailPaciente" name="emailPaciente" maxlength="70" autocomplete="email" inputmode="email">
+      </div>
+
+      <!-- DOMÍNIOS E PERGUNTAS -->
+      <div id="perguntasContainer"></div>
+      <div class="form-group">
+        <label for="comentarioLivre">Quer contar mais alguma coisa? <span class="optional-hint">(opcional)</span></label>
+        <textarea id="comentarioLivre" class="comment-box" maxlength="1200" rows="3"></textarea>
+      </div>
+      <button type="submit" class="submit-btn">Enviar respostas</button>
+      <div id="erroFormMsg" class="error-msg" style="display:none;"></div>
+      <div id="sucessoFormMsg" class="success-msg" style="display:none;"></div>
+    </form>
+    
+    <div id="resultadoResumo" class="readonly-result" style="display:none;"></div>
+  </div>
+
+<script>
+/* ==== CONFIGURAÇÕES ==== */
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbzYRzQMCpJN1Tdic_AtG5ZGc8Z3C_u6UN7rkF-PwNgqZIkntwGGvCmaymhrEtBMA0Vw/exec';
+
+/* ==== DEFINIÇÃO DOS DOMÍNIOS E ITENS ==== */
+/* 0-3: Nunca / Às vezes / Frequentemente / Quase sempre, últimos 2-4-6 meses
+   Salva referencia de item sensível em cada domínio se necessário
+*/
+const DOMINIOS = [
+
+// 1. Comunicação Social e Sensibilidades (TEA masculino - inclui mascaramento)
+{
+  nome: "Como você interage socialmente e percebe o ambiente",
+  perguntas: [
+    {
+      texto: "Sente dificuldade em perceber ou compreender sinais sociais indiretos, como tom de voz ou expressões faciais dos outros, mesmo se esforçando?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Acha difícil iniciar ou manter conversas porque nem sempre entende quando é sua vez de falar, ou como puxar assunto?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Costuma evitar contato visual ou sente que manter olho no olho é desconfortável na maior parte das situações?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Tem fortes interesses em assuntos bem específicos, e pode falar bastante sobre eles mesmo que as pessoas ao redor não se interessem tanto?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Sente muito desconforto com barulhos, cheiros, texturas ou luzes, a ponto de precisar evitar certas situações?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Sente que esconde ou disfarça algumas manias, jeitos ou preferências para se encaixar socialmente, mesmo se isso for cansativo para você?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 2. Preocupações e Tensão (TAG)
+{
+  nome: "Preocupações frequentes e tensão no dia a dia",
+  perguntas: [
+    {
+      texto: "Costuma se preocupar demais com coisas do futuro, a ponto de achar difícil controlar ou desligar esses pensamentos?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Percebe que fica tenso ou nervoso na maior parte dos dias, mesmo sem um motivo claro?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Tem dificuldade em relaxar ou sente o corpo constantemente estressado, travado ou inquieto?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Percebe que se preocupa tanto com coisas pequenas quanto grandes, e não consegue evitar?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Essas preocupações acabam atrapalhando seu sono, concentração ou causando sintomas físicos (como dor de cabeça, estômago ou tensão muscular)?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 3. Atenção e Organização no dia a dia (TDAH)
+{
+  nome: "Atenção e organização no dia a dia",
+  perguntas: [
+    {
+      texto: "Perde facilmente objetos importantes (como chaves, carteira ou celular) ou esquece compromissos com frequência?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Tem dificuldade em começar ou terminar tarefas maiores porque se sente facilmente distraído ou acaba pulando de uma coisa para outra sem terminar?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Costuma interromper outras pessoas ou falar fora de hora sem perceber?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Sente muita inquietação física (ex: batendo o pé, levantando-se sem motivo, mexendo nas mãos, não conseguindo ficar parado por muito tempo)?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Percebe que tem dificuldade em planejar, organizar agendas ou administrar o tempo, mesmo se esforçando?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Desde criança/adolescente já apresentava desatenção ou inquietude em todos os contextos (escola, casa, trabalho)?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 4. Aprendizado e Potencial Intelectual (Altas habilidades)
+{
+  nome: "Aprendizado e interesses intelectuais",
+  perguntas: [
+    {
+      texto: "Aprende novos assuntos com facilidade maior que as pessoas ao redor, sem precisar muito esforço ou repetição?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Costuma se aprofundar bastante em temas de interesse, buscando detalhes ou conhecimentos avançados, mesmo sem incentivo externo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já percebeu que tem ideias criativas ou diferentes do usual, e consegue pensar 'fora da caixa' em problemas e situações?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Sente necessidade de desafios intelectuais, ficando entediado com tarefas muito repetitivas ou simples?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 5. Tristeza e Desânimo Recentes (Depressão maior e funcional)
+{
+  nome: "Tristeza, desânimo e energia nas últimas semanas",
+  perguntas: [
+    {
+      texto: "Sentiu-se para baixo, desanimado ou com menos vontade de fazer as coisas quase todos os dias nas últimas semanas?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Perdeu interesse ou prazer nas atividades que normalmente gosta de fazer?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Se sente cansado, sem energia ou com vontade de ficar na cama a maior parte do tempo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Mesmo quando não está bem por dentro, geralmente consegue manter as rotinas, obrigações ou aparentar que está tudo certo por fora?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já pensou que sua vida não vale a pena ou teve pensamentos de não querer mais estar aqui?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: true
+    }
+  ]
+},
+
+// 6. Humor Baixo de Longa Duração (Distimia)
+{
+  nome: "Humor baixo de longa duração",
+  perguntas: [
+    {
+      texto: "Sente um fundo de tristeza ou desânimo que já dura anos, mesmo que mais leve, sem períodos longos totalmente bons?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Desde sua adolescência/juventude sente que tende a ter autoestima baixa ou insegurança constante?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Quase sempre parece mais pessimista ou 'pra baixo' do que as pessoas ao redor, sendo visto como alguém menos animado?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Sente que nunca ficou livre desse fundo de tristeza por vários meses seguidos, mesmo sem grandes motivos?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 7. Períodos de Muita Energia e Impulsividade (Bipolaridade tipos I e II)
+{
+  nome: "Períodos de muita energia e impulsividade",
+  perguntas: [
+    {
+      texto: "Já teve fases em que ficou com energia e disposição fora do comum, dormindo pouco sem sentir cansaço?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Nesses períodos, sentiu-se mais falante, com pensamentos acelerados ou ideias demais, sem conseguir desacelerar?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Nessas fases de muita energia, chegou a tomar decisões impulsivas, fazer compras grandes, ou expor-se a riscos sem perceber o perigo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já teve períodos desse tipo durando uma semana ou mais, a ponto de causar problemas sérios nos estudos, trabalho, finanças ou relações?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false // <-- importante pro subtipoBipolar
+    },
+    {
+      texto: "Costuma ter esses períodos apenas por poucos dias, percebe as mudanças mas sem grandes prejuízos na vida em geral?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false // <-- importante pro subtipoBipolar
+    }
+  ]
+},
+
+// 8. Pensamentos repetitivos e rituais (TOC)
+{
+  nome: "Pensamentos repetitivos e hábitos difíceis de controlar",
+  perguntas: [
+    {
+      texto: "Sente pensamentos indesejados ou incômodos que invadem sua mente, mesmo tentando afastar?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Precisa realizar ações ou rituais (como conferir, lavar, organizar) várias vezes para aliviar a ansiedade ou a dúvida?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já percebeu que fica muito tempo do dia preso em repetições ou checagens, mesmo reconhecendo que não fazem sentido?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Evita lugares, pessoas ou objetos por medo de contaminação, desordem, ou por pensamentos ruins que associa a eles?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 9. Oscilações de Emoção e Relações (Borderline)
+{
+  nome: "Como você vive suas emoções e relações",
+  perguntas: [
+    {
+      texto: "Sente suas emoções mudando muito rápido, indo de irritação a tristeza ou ansiedade em pouco tempo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Tem relações intensas e geralmente complicadas, com muita aproximação ou afastamento em pouco tempo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Sente medo de ser rejeitado ou abandonado por pessoas importantes, mesmo quando não há um motivo claro?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já teve impulsos de se machucar fisicamente, usar algo perigoso ou se colocar em situações de risco por motivos emocionais?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: true
+    },
+    {
+      texto: "Frequentemente sente um vazio ou sensação de não saber bem quem é, mudando de comportamento conforme o ambiente?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 10. Questões com Alimentação (Transtornos alimentares)
+{
+  nome: "Comportamento e relação com a alimentação",
+  perguntas: [
+    {
+      texto: "Se preocupa demais com peso ou aparência do corpo, avaliando-se de maneira negativa frequentemente?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Costuma fazer dietas muito restritivas, jejuns prolongados, ou evitar grupos inteiros de alimentos ao longo do tempo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já teve episódios de comer em excesso, sentindo perda de controle, mesmo sem fome?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Alguma vez já vomitou, usou laxantes, remédios ou exercícios intensos para tentar 'compensar' algo que comeu?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: true
+    },
+    {
+      texto: "Sua alimentação, peso ou preocupação com o corpo já afetaram sua saúde, trabalho ou convívio social?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }    
+  ]
+},
+
+// 11. Explosividade e Controle de Impulsos (Transtorno explosivo intermitente)
+{
+  nome: "Explosividade e autocontrole",
+  perguntas: [
+    {
+      texto: "Tem explosões de raiva ou agressividade desproporcionais ao que aconteceu, mesmo se arrependendo depois?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: true
+    },
+    {
+      texto: "Já quebrou objetos, gritou ou teve atitudes físicas impulsivas quando irritado?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Tem dificuldade de parar um impulso quando está irritado ou frustrado, mesmo percebendo na hora que pode ser exagero?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Esses episódios de explosão atrapalham sua convivência familiar, trabalho ou amizades?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 12. Busca por reconhecimento e forma de lidar com críticas (Traços narcisistas)
+{
+  nome: "Busca por reconhecimento e como lida com críticas",
+  perguntas: [
+    {
+      texto: "Precisa frequentemente de reconhecimento ou elogios para se sentir confortável ou seguro consigo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Fica bastante abalado(a) ou irritado(a) quando é criticado, mesmo por assuntos pequenos?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Sente que merece tratamento diferenciado ou especial em relação aos outros, mesmo sem haver motivo objetivo?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Percebe que se incomoda quando não está em posição de destaque ou não recebe atenção das pessoas ao redor?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    }
+  ]
+},
+
+// 13. Uso de álcool, cigarro e outras substâncias (Vícios)
+{
+  nome: "Uso de álcool, cigarro e outras substâncias",
+  perguntas: [
+    {
+      texto: "Você já sentiu que deveria diminuir o uso de álcool, cigarro ou alguma outra substância?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já tentou parar de usar substâncias, mas voltou mesmo assim?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Algum familiar, amigo ou colega já se preocupou com seu uso e sugeriu que você mudasse?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já teve problemas no trabalho, estudo, saúde ou relações por conta do uso dessas substâncias?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: true
+    }
+  ]
+},
+
+// 14. Impulso incontrolável para jogar ou apostar (Jogo patológico)
+{
+  nome: "Impulso para jogos ou apostas",
+  perguntas: [
+    {
+      texto: "Já sentiu necessidade de apostar quantias cada vez maiores para sentir emoção ou recuperar perdas em jogos?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Tenta controlar, reduzir ou parar com o jogo, mas acaba jogando mesmo assim?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já mentiu para pessoas próximas sobre o quanto joga ou aposta?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: false
+    },
+    {
+      texto: "Já teve problemas graves na vida (financeiros, relacionamento, trabalho) por conta do jogo ou apostas?",
+      escala: ["Nunca", "Às vezes", "Frequentemente", "Quase sempre"],
+      sensivel: true
+    }
+  ]
+}
+
+];
+
+
+/* ==== RENDERIZAÇÃO DO FORMULÁRIO ==== */
+const perguntasContainer = document.getElementById('perguntasContainer');
+
+function renderizaDominios() {
+  perguntasContainer.innerHTML = '';
+  DOMINIOS.forEach((dominio, idxD) => {
+    const divDom = document.createElement('div');
+    divDom.className = 'dominio-group';
+    divDom.dataset.dominioIdx = idxD;
+    divDom.innerHTML = `<div class="dominio-title">${dominio.nome}</div>`;
+
+    dominio.perguntas.forEach((pergunta, idxP) => {
+      const qId = `dom${idxD}p${idxP}`;
+      const pDiv = document.createElement('div');
+      pDiv.className = 'pergunta';
+      pDiv.dataset.dominioIdx = idxD;
+      pDiv.dataset.perguntaIdx = idxP;
+
+      // Sensibilidade visual
+      const labelStyle = (pergunta.sensivel ? "pergunta-label item-sensivel" : "pergunta-label");
+
+      pDiv.innerHTML = `<div class="${labelStyle}" id="label-${qId}" style="margin-bottom:3px;">${pergunta.texto}${pergunta.sensivel?'<span style="font-weight:400; color:#c74a5de7; font-size:0.97em;"> *</span>':''}</div>`;
+
+      const likert = document.createElement('div');
+      likert.className = 'likert-row';
+      for (let i=0; i<pergunta.escala.length; ++i) {
+        const radioId = `r-${qId}-${i}`;
+        const input = document.createElement('input');
+        input.type = 'radio';
+        input.name = qId;
+        input.id = radioId;
+        input.value = i;
+        input.setAttribute('aria-label', pergunta.escala[i]);
+
+        // Persiste em localStorage ao selecionar
+        input.addEventListener('change', salvaEmRascunho);
+
+        const label = document.createElement('label');
+        label.htmlFor = radioId;
+        label.innerText = pergunta.escala[i];
+        likert.appendChild(input);
+        likert.appendChild(label);
+      }
+      pDiv.appendChild(likert);
+      divDom.appendChild(pDiv);
+    });
+    perguntasContainer.appendChild(divDom);
+  });
+}
+
+/* ==== RASCUNHO AUTOMÁTICO (localStorage) ==== */
+const LSKEY = 'rast_masc_draft';
+let recarregandoRascunho = false;
+function salvaEmRascunho() {
+  if (recarregandoRascunho) return;
+  const draft = coletaRascunhoForm();
+  try {
+    localStorage.setItem(LSKEY, JSON.stringify(draft));
+  } catch{}
+}
+function coletaRascunhoForm() {
+  // Coleta todos os campos e respostas selecionadas
+  const formEl = document.getElementById('rastreioForm');
+  const draft = {
+    nomePaciente: formEl.nomePaciente.value,
+    dataNascimento: formEl.dataNascimento.value,
+    dataAplicacao: formEl.dataAplicacao.value,
+    emailPaciente: formEl.emailPaciente.value,
+    comentarioLivre: formEl.comentarioLivre.value,
+    respostas: {}
+  };
+  DOMINIOS.forEach((dom, idxD) => {
+    dom.perguntas.forEach((p, idxP) => {
+      const qId = `dom${idxD}p${idxP}`;
+      const selected = formEl.querySelector(`input[name="${qId}"]:checked`);
+      if (selected)
+        draft.respostas[qId] = selected.value;
+    });
+  });
+  return draft;
+}
+function aplicaRascunhoForm(draft) {
+  recarregandoRascunho = true;
+  const formEl = document.getElementById('rastreioForm');
+  formEl.nomePaciente.value = draft.nomePaciente || "";
+  formEl.dataNascimento.value = draft.dataNascimento || "";
+  formEl.dataAplicacao.value = draft.dataAplicacao || "";
+  formEl.emailPaciente.value = draft.emailPaciente || "";
+  formEl.comentarioLivre.value = draft.comentarioLivre || "";
+  if (draft.respostas) {
+    Object.entries(draft.respostas).forEach(([qId, val]) => {
+      const radio = formEl.querySelector(`input[name="${qId}"][value="${val}"]`);
+      if (radio) radio.checked = true;
+    });
+  }
+  recarregandoRascunho = false;
+}
+function tentaRestaurarDraft() {
+  const raw = localStorage.getItem(LSKEY);
+  if (!raw) return false;
+  try {
+    const draft = JSON.parse(raw);
+    if (!draft) return false;
+    aplicaRascunhoForm(draft);
+    document.getElementById('savedDraftAlert').style.display = '';
+    return true;
+  } catch{ return false; }
+}
+function resetDraft() {
+  try { localStorage.removeItem(LSKEY); } catch{}
+  location.reload();
+}
+document.getElementById('rastreioForm').addEventListener('input', salvaEmRascunho);
+
+/* ==== FORM SUBMIT E LÓGICA DE RESULTADO ==== */
+function coletaRespostas() {
+  const formEl = document.getElementById('rastreioForm');
+  const respostas = [];
+  const dominios = [];
+  let pontuacaoTotal = 0, pontuacaoMaxima = 0;
+  const alertasCriticos = [];
+  DOMINIOS.forEach((dom, idxD) => {
+    let domPont=0, domPontMax=0;
+    dom.perguntas.forEach((p, idxP) => {
+      const qId = `dom${idxD}p${idxP}`;
+      const selected = formEl.querySelector(`input[name="${qId}"]:checked`);
+      const pontos = selected ? Number(selected.value) : null;
+      domPontMax += (p.escala.length-1);
+      pontuacaoMaxima += (p.escala.length-1);
+      if (typeof pontos === 'number') domPont += pontos;
+      respostas.push({
+        dominio: dom.nome,
+        pergunta: p.texto,
+        resposta: selected ? p.escala[pontos]: "",
+        pontos: typeof pontos === 'number' ? pontos : null
+      });
+      // Itens sensíveis, alerta se penúltimo ou último valor (>=2)
+      if (p.sensivel && typeof pontos === 'number' && pontos>=2) {
+        alertasCriticos.push({
+          pergunta: p.texto,
+          resposta: p.escala[pontos],
+          motivo: "resposta de maior gravidade em item de risco"
+        });
+      }
+    });
+    dominios.push({nome: dom.nome, pontuacao: domPont, pontuacaoMaxima: domPontMax});
+    pontuacaoTotal += domPont;
+  });
+  return {dominios, respostas, pontuacaoTotal, pontuacaoMaxima, alertasCriticos};
+}
+
+function interpretaGeral(dadosDom) {
+  // Domínios >=40% do máximo em destaque
+  const domsAlto = dadosDom.dominios
+    .map((d, idx) => ({idx, nome: d.nome, perc:d.pontuacao/d.pontuacaoMaxima}))
+    .filter(d => d.perc >= 0.40)
+    .sort((a,b) => b.perc-a.perc)
+    .slice(0,4);
+
+  if (domsAlto.length === 0) {
+    return `Suas respostas não indicaram pontos de maior intensidade neste momento. Ainda assim, se algo do seu dia a dia te incomoda, vale conversar sobre isso na consulta.<br><br>
+    Caso você esteja se sentindo em sofrimento intenso, com risco para si ou para outra pessoa, procure atendimento de urgência imediatamente.`;
+  } else {
+    const nomes = domsAlto.map(d => d.nome.toLowerCase());
+    let lista;
+    if (nomes.length === 1) lista = nomes[0];
+    else if (nomes.length === 2) lista = nomes.join(' e ');
+    else lista = nomes.slice(0,-1).join(', ') + ' e ' + nomes[nomes.length-1];
+
+    return `Obrigada por preencher o rastreio.<br><br>
+    Suas respostas mostram que alguns pontos merecem ser conversados com mais atenção em consulta, principalmente em relação a ${lista}.<br><br>
+    Esse resultado não fecha diagnóstico e não significa, sozinho, que você tenha algum transtorno específico. Ele serve apenas como uma triagem inicial para ajudar a entender melhor quais áreas podem estar trazendo sofrimento ou dificuldade no dia a dia.<br><br>
+    Na consulta, vamos avaliar esses pontos com mais calma, considerando sua história, sintomas, rotina, intensidade das dificuldades e impacto na sua vida.<br><br>
+    Caso você esteja se sentindo em sofrimento intenso, com risco para si ou para outra pessoa, procure atendimento de urgência imediatamente.`
+  }
+}
+
+function preencheDataHoje() {
+  const campo = document.getElementById('dataAplicacao');
+  if (!campo.value) {
+    const hoje = new Date(), mm = (hoje.getMonth()+1).toString().padStart(2,'0'), dd = hoje.getDate().toString().padStart(2,'0');
+    campo.value = `${hoje.getFullYear()}-${mm}-${dd}`;
+  }
+}
+
+renderizaDominios();
+window.onload = function() {
+  if (tentaRestaurarDraft()) {
+    document.getElementById('savedDraftAlert').style.display = '';
+  }
+  else document.getElementById('savedDraftAlert').style.display = 'none';
+  preencheDataHoje();
+};
+
+/* ==== ENVIAR FORMULÁRIO ==== */
+document.getElementById('rastreioForm').addEventListener('submit', function(ev){
+  ev.preventDefault();
+  document.getElementById('erroFormMsg').style.display = 'none';
+  document.getElementById('sucessoFormMsg').style.display = 'none';
+  document.getElementById('resultadoResumo').style.display = 'none';
+
+  // Valida obrigatório
+  const formEl = document.getElementById('rastreioForm');
+  const obrigs = [
+    {campo: formEl.nomePaciente, nome:'Nome completo'},
+    {campo: formEl.dataNascimento, nome:'Data de nascimento'},
+    {campo: formEl.dataAplicacao, nome:'Data de hoje'}
+  ];
+  let faltando = [];
+  obrigs.forEach(o => { 
+    if (!o.campo.value.trim()) faltando.push(o.nome);
+  });
+
+  // Perguntas
+  let faltResp = [];
+  DOMINIOS.forEach((dom, idxD) => {
+    dom.perguntas.forEach((p, idxP) => {
+      const qId = `dom${idxD}p${idxP}`;
+      if (!formEl.querySelector(`input[name="${qId}"]:checked`))
+        faltResp.push({qId, idxD, idxP});
+    });
+  });
+
+  if (faltando.length>0 || faltResp.length>0) {
+    let msg = "";
+    if (faltando.length>0) msg += "Preencha: "+faltando.join(', ') + ". ";
+    if (faltResp.length>0) msg += `Responda todas as perguntas (faltam ${faltResp.length}).`;
+    document.getElementById('erroFormMsg').innerHTML = msg;
+    document.getElementById('erroFormMsg').style.display = '';
+    // Scroll até primeira não respondida
+    setTimeout(()=>{
+    let first = faltResp[0];
+    if (first) {
+      let el = document.querySelector(`div[data-dominio-idx='${first.idxD}'][class*='dominio-group']`);
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});}
+    }, 100);
+    return;
+  }
+
+  // Coleta dados e monta payload
+  const dados = coletaRespostas();
+  const payload = {
+    nomePaciente: formEl.nomePaciente.value.trim(),
+    dataNascimento: formEl.dataNascimento.value,
+    dataAplicacao: formEl.dataAplicacao.value,
+    emailPaciente: formEl.emailPaciente.value.trim(),
+    comentarioLivre: formEl.comentarioLivre.value.trim(),
+    dominios: dados.dominios,
+    respostas: dados.respostas,
+    pontuacaoTotal: dados.pontuacaoTotal,
+    pontuacaoMaxima: dados.pontuacaoMaxima,
+    interpretacaoGeral: interpretaGeral(dados),
+    alertasCriticos: dados.alertasCriticos
+  };
+
+  // Exibe interpretação geral pro paciente
+  document.getElementById('resultadoResumo').innerHTML = payload.interpretacaoGeral;
+  document.getElementById('resultadoResumo').style.display = '';
+
+  // Fetch POST para GAS_URL
+  fetch(GAS_URL, {
+    method: 'POST',
+    headers: {'Content-Type':'text/plain;charset=utf-8'},
+    body: JSON.stringify(payload)
+  })
+  .then(res=>{
+    if (res.ok) {
+      document.getElementById('sucessoFormMsg').innerHTML = 'Respostas enviadas com sucesso. Obrigada! Se você preencheu seu e-mail, em breve receberá uma cópia das perguntas e suas respostas.';
+      document.getElementById('sucessoFormMsg').style.display = '';
+      // Limpa rascunho salvo
+      try { localStorage.removeItem(LSKEY); } catch{}
+      // Desabilita enviar de novo e campos
+      Array.from(document.querySelectorAll('input,textarea,button')).forEach(e=>e.disabled=true);
+    } else throw new Error('erro');
+  })
+  .catch(err=>{
+    document.getElementById('erroFormMsg').innerHTML = 'Não foi possível enviar as respostas agora. Verifique sua conexão ou tente novamente em alguns minutos.';
+    document.getElementById('erroFormMsg').style.display = '';
+  });
+});
+
+/* === Fim === */
+</script>
+</body>
+</html>
