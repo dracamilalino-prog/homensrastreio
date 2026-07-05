@@ -39,7 +39,7 @@
       font-weight: 500;
       color: #41407a;
     }
-    input[type="text"], input[type="email"], input[type="date"] {
+    input[type="text"], input[type="email"], input[type="date"], select {
       width: 100%;
       padding: 8px;
       border: 1.5px solid #cfcfe6;
@@ -247,6 +247,15 @@
       <div class="form-group">
         <label for="dataAplicacao">Data de hoje</label>
         <input type="date" id="dataAplicacao" name="dataAplicacao" required>
+      </div>
+      <div class="form-group">
+        <label for="unidade">Unidade de atendimento</label>
+        <select id="unidade" name="unidade" required>
+          <option value="" disabled selected>Selecione...</option>
+          <option value="Mogi das Cruzes">Mogi das Cruzes</option>
+          <option value="São Paulo">São Paulo</option>
+          <option value="Particular">Particular</option>
+        </select>
       </div>
       <div class="form-group">
         <label for="emailPaciente">Seu e-mail <span class="optional-hint">(opcional – recebe uma cópia das respostas)</span></label>
@@ -770,6 +779,7 @@ function coletaRascunhoForm() {
     nomePaciente: formEl.nomePaciente.value,
     dataNascimento: formEl.dataNascimento.value,
     dataAplicacao: formEl.dataAplicacao.value,
+    unidade: formEl.unidade.value,
     emailPaciente: formEl.emailPaciente.value,
     comentarioLivre: formEl.comentarioLivre.value,
     respostas: {}
@@ -790,6 +800,7 @@ function aplicaRascunhoForm(draft) {
   formEl.nomePaciente.value = draft.nomePaciente || "";
   formEl.dataNascimento.value = draft.dataNascimento || "";
   formEl.dataAplicacao.value = draft.dataAplicacao || "";
+  formEl.unidade.value = draft.unidade || "";
   formEl.emailPaciente.value = draft.emailPaciente || "";
   formEl.comentarioLivre.value = draft.comentarioLivre || "";
   if (draft.respostas) {
@@ -909,7 +920,8 @@ document.getElementById('rastreioForm').addEventListener('submit', function(ev){
   const obrigs = [
     {campo: formEl.nomePaciente, nome:'Nome completo'},
     {campo: formEl.dataNascimento, nome:'Data de nascimento'},
-    {campo: formEl.dataAplicacao, nome:'Data de hoje'}
+    {campo: formEl.dataAplicacao, nome:'Data de hoje'},
+    {campo: formEl.unidade, nome:'Unidade de atendimento'}
   ];
   let faltando = [];
   obrigs.forEach(o => { 
@@ -948,6 +960,7 @@ document.getElementById('rastreioForm').addEventListener('submit', function(ev){
     nomePaciente: formEl.nomePaciente.value.trim(),
     dataNascimento: formEl.dataNascimento.value,
     dataAplicacao: formEl.dataAplicacao.value,
+    unidade: formEl.unidade.value,
     emailPaciente: formEl.emailPaciente.value.trim(),
     comentarioLivre: formEl.comentarioLivre.value.trim(),
     dominios: dados.dominios,
