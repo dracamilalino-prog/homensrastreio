@@ -80,29 +80,32 @@
       margin-top: 3px;
     }
     .likert-row {
-      margin-top: 6px;
+      margin-top: 8px;
       display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      overflow-x: auto;
+      flex-direction: column;
+      gap: 8px;
     }
     .likert-row label {
       font-weight: normal;
       color: #443464;
-      font-size: 0.97em;
-      margin-right: 8px;
+      font-size: 1em;
       cursor: pointer;
       background: #f7f6fb;
-      padding: 2px 8px 2px 6px;
-      border-radius: 5px;
-      border: 1.2px solid transparent;
+      padding: 14px 16px;
+      border-radius: 8px;
+      border: 1.5px solid #e4dff2;
       transition: background 0.18s, border 0.18s;
+      display: block;
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 44px;
+      text-align: left;
     }
     .likert-row input[type="radio"]:checked + label {
       background: #ded6ef;
-      border: 1.2px solid #9875cf;
+      border: 1.5px solid #9875cf;
       color: #452b71;
-      font-weight: 500;
+      font-weight: 600;
     }
     .likert-row input[type="radio"] {
       display: none;
@@ -258,9 +261,9 @@
       </div>
       <button type="submit" class="submit-btn">Enviar respostas</button>
       <div id="erroFormMsg" class="error-msg" style="display:none;"></div>
-      <div id="sucessoFormMsg" class="success-msg" style="display:none;"></div>
     </form>
-    
+
+    <div id="sucessoFormMsg" class="success-msg" style="display:none;"></div>
     <div id="resultadoResumo" class="readonly-result" style="display:none;"></div>
   </div>
 
@@ -971,8 +974,8 @@ document.getElementById('rastreioForm').addEventListener('submit', function(ev){
       document.getElementById('sucessoFormMsg').style.display = '';
       // Limpa rascunho salvo
       try { localStorage.removeItem(LSKEY); } catch{}
-      // Desabilita enviar de novo e campos
-      Array.from(document.querySelectorAll('input,textarea,button')).forEach(e=>e.disabled=true);
+      // Esconde o formulário inteiro — só fica a tela de resultado
+      document.getElementById('rastreioForm').style.display = 'none';
     } else throw new Error('erro');
   })
   .catch(err=>{
